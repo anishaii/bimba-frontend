@@ -1,0 +1,21 @@
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:5000";
+
+// TMDB posters are full https links. Posters uploaded by an admin are stored by the
+// backend as "/uploads/posters/..." so the API address has to be put in front of them.
+export function posterSrc(posterUrl?: string | null): string | null {
+  if (!posterUrl) return null;
+  return posterUrl.startsWith("/") ? `${API_BASE_URL}${posterUrl}` : posterUrl;
+}
+
+// TMDB backdrops are saved with the 1280px size in their link. The hero is much wider than that on big or
+// sharp screens, so it asks TMDB for the full-size picture instead (the link in the database stays as it is).
+export function backdropSrc(backdropUrl: string): string {
+  return backdropUrl.replace("/t/p/w1280/", "/t/p/original/");
+}
