@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { DM_Sans, Noto_Serif_Devanagari, Playfair_Display } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Noto_Serif_Devanagari } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/context/AuthContext";
 import { getUserData } from "@/lib/cookies";
 import "./globals.css";
 
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
-const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
 const notoDevanagari = Noto_Serif_Devanagari({
   variable: "--font-noto-devanagari",
   subsets: ["devanagari"],
@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${playfair.variable} ${notoDevanagari.variable} h-full`}
+      className={`${dmSans.variable} ${bricolage.variable} ${notoDevanagari.variable} h-full`}
     >
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) add attributes to <body> before React loads */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
