@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, LogOut } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { GENRES, ONBOARDING_GENRE_COUNT, type Genre } from "@/lib/constants";
 import { handleOnboarding } from "@/lib/actions/auth-action";
 import { useAuth } from "@/lib/context/AuthContext";
-import { GENRE_STYLE } from "@/lib/genre-style";
+import { GENRE_COLOR } from "@/lib/genre-style";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -51,45 +51,35 @@ export default function GenrePicker({ next }: { next: string | null }) {
   };
 
   return (
-    <main className="flex flex-1 flex-col">
-      <section className="pt-6 text-center sm:pt-8">
+    <main className="flex flex-1 flex-col justify-center">
+      <button
+        type="button"
+        onClick={() => logout()}
+        disabled={saving !== null}
+        className="fixed top-6 right-5 z-10 text-sm text-muted-foreground transition-colors hover:text-ivory sm:right-8"
+      >
+        Log out
+      </button>
+      <p className="sr-only" aria-live="polite">
+        {selected.length} of {ONBOARDING_GENRE_COUNT} chosen
+      </p>
+      <section className="pt-6 text-center">
         <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
           {user ? `Welcome, ${user.username}` : "Welcome"}
         </p>
         <h1 className="mt-2 text-3xl sm:text-4xl">What do you love to watch?</h1>
-        <p className="mx-auto mt-2 max-w-md text-muted-foreground">
-          Pick {ONBOARDING_GENRE_COUNT} genres and Bimba will start suggesting Nepali films you will enjoy.
+        <p className="mx-auto mt-2 max-w-lg text-muted-foreground">
+          Pick {ONBOARDING_GENRE_COUNT} genres and get Nepali film recommendations.
         </p>
 
-        {/* progress: three slots that fill with the colour of each chosen genre */}
-        <div className="mt-4 flex items-center justify-center gap-3" aria-live="polite">
-          <ol className="flex gap-2" aria-hidden>
-            {Array.from({ length: ONBOARDING_GENRE_COUNT }).map((_, i) => {
-              const genre = selected[i];
-              const color = genre ? GENRE_STYLE[genre].color : undefined;
-              return (
-                <li
-                  key={i}
-                  className={cn(
-                    "flex size-8 items-center justify-center rounded-full border text-xs font-bold transition-all",
-                    genre ? "scale-110 border-transparent text-background" : "border-dashed border-white/30 text-white/40",
-                  )}
-                  style={genre ? { backgroundColor: color } : undefined}
-                >
-                  {i + 1}
-                </li>
-              );
-            })}
-          </ol>
-          <p className="text-sm text-ivory">
-            {full ? "All set" : `${selected.length} of ${ONBOARDING_GENRE_COUNT} chosen`}
-          </p>
-        </div>
       </section>
 
-      <section aria-label="Genres" className="mt-5 grid grid-cols-2 gap-2.5 pb-28 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+      <section
+        aria-label="Genres"
+        className="mx-auto mt-6 flex max-w-4xl sm:mt-8 flex-wrap justify-center gap-2 pb-28 sm:gap-3"
+      >
         {GENRES.map((genre) => {
-          const { color, icon: Icon, hint } = GENRE_STYLE[genre];
+          const color = GENRE_COLOR[genre];
           const index = selected.indexOf(genre);
           const isSelected = index !== -1;
           const locked = full && !isSelected;
@@ -102,56 +92,31 @@ export default function GenrePicker({ next }: { next: string | null }) {
               aria-disabled={locked}
               style={{ "--g": color } as React.CSSProperties}
               className={cn(
-                "group relative flex min-h-[72px] items-center gap-3 rounded-xl border p-3 text-left transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                "flex items-center gap-2 rounded-full border px-4 py-2 text-[15px] sm:px-5 sm:py-2.5 font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-base",
                 isSelected
-                  ? "border-(--g) bg-[color-mix(in_srgb,var(--g)_20%,transparent)] shadow-lg shadow-black/30"
-                  : "border-white/12 bg-white/[0.04] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--g)_65%,transparent)] hover:bg-white/[0.08]",
-                locked && "cursor-not-allowed opacity-50 hover:translate-y-0 hover:border-white/12 hover:bg-white/[0.04]",
+                  ? "border-(--g) bg-[color-mix(in_srgb,var(--g)_22%,transparent)] text-ivory"
+                  : "border-white/15 bg-white/[0.03] text-ivory/90 hover:border-[color-mix(in_srgb,var(--g)_70%,transparent)] hover:bg-white/[0.07]",
+                locked && "cursor-not-allowed opacity-55 hover:border-white/15 hover:bg-white/[0.03]",
               )}
             >
-              <span
-                className="flex size-10 shrink-0 items-center justify-center rounded-full transition-colors"
-                style={{
-                  backgroundColor: isSelected ? color : `color-mix(in srgb, ${color} 18%, transparent)`,
-                  color: isSelected ? "#0B1210" : color,
-                }}
-              >
-                <Icon className="size-5" aria-hidden />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[15px] leading-tight font-semibold text-ivory">{genre}</span>
-                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{hint}</span>
-              </span>
-              {isSelected && (
-                <span
-                  className="absolute top-2 right-2 flex size-5 items-center justify-center rounded-full text-[11px] font-bold text-background"
-                  style={{ backgroundColor: color }}
-                >
-                  <Check className="size-3" strokeWidth={3} aria-hidden />
+              {isSelected ? (
+                <span className="flex size-4 items-center justify-center rounded-full" style={{ backgroundColor: color }}>
+                  <Check className="size-3 text-background" strokeWidth={3.5} aria-hidden />
                   <span className="sr-only">Choice {index + 1}</span>
                 </span>
-              )}
+              ) : null}
+              {genre}
             </button>
           );
         })}
       </section>
 
       {/* always visible, so nobody has to scroll to find the buttons */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-white/10 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+      <div className="fixed inset-x-0 bottom-0 z-10 bg-linear-to-t from-background via-background/90 to-transparent pt-6">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-5 pb-5">
           <div className="flex items-center gap-1">
             <Button variant="ghost" onClick={() => save(true)} disabled={saving !== null} className="text-muted-foreground">
               {saving === "skip" ? "Skipping…" : "Skip for now"}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => logout()}
-              disabled={saving !== null}
-              aria-label="Log out"
-              className="text-muted-foreground"
-            >
-              <LogOut />
             </Button>
           </div>
           <Button size="lg" onClick={() => save(false)} disabled={!full || saving !== null} className="min-w-44">
@@ -162,7 +127,7 @@ export default function GenrePicker({ next }: { next: string | null }) {
                 Continue <ArrowRight />
               </>
             ) : (
-              `Pick ${remaining} more`
+              `Continue (${selected.length}/${ONBOARDING_GENRE_COUNT})`
             )}
           </Button>
         </div>
