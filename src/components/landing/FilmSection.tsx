@@ -7,24 +7,36 @@ import type { Movie } from "@/types/movie";
 interface FilmSectionProps {
   title: string;
   movies: Movie[];
+  id?: string;
+  // where the link on the right goes (default: Explore)
+  href?: string;
+  linkLabel?: string;
+  // a short line under each film, e.g. why it was recommended
+  reason?: (movie: Movie) => string | undefined;
+  className?: string;
 }
 
-export default function FilmSection({ title, movies }: FilmSectionProps) {
+export default function FilmSection({
+  title,
+  movies,
+  id,
+  href = ROUTES.explore,
+  linkLabel = "Explore all films",
+  reason,
+  className = "py-12",
+}: FilmSectionProps) {
   if (movies.length === 0) return null;
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <section id={id} className={`mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 ${className}`}>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <h2 className="text-3xl sm:text-4xl">{title}</h2>
-        <Link
-          href={ROUTES.explore}
-          className="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
-        >
-          Explore all films <ArrowRight className="size-4" />
+        <Link href={href} className="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline">
+          {linkLabel} <ArrowRight className="size-4" />
         </Link>
       </div>
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {movies.map((movie) => (
-          <MovieCard key={movie._id} movie={movie} />
+          <MovieCard key={movie._id} movie={movie} reason={reason?.(movie)} />
         ))}
       </div>
     </section>

@@ -24,7 +24,22 @@ const subscribeToMotion = (callback: () => void) => {
 // Full-width picture of a featured film behind the text. A dark fade from the left keeps the text readable
 // and blends the picture into the page. The films come from the backend (npm run feature -- ids).
 // With no featured films (or if the server is down) it falls back to the static picture /images/hero.png.
-export default function Hero({ movies }: { movies: Movie[] }) {
+interface HeroProps {
+  movies: Movie[];
+  // the words and buttons on the left (the landing page copy is the default)
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  actions?: React.ReactNode;
+}
+
+export default function Hero({
+  movies,
+  eyebrow = "A new way to discover Nepali cinema",
+  title = "Find stories that stay with you.",
+  description = "From celebrated classics to overlooked masterpieces, find Nepali films that match your taste.",
+  actions,
+}: HeroProps) {
   const slides = movies.filter((m) => m.backdropUrl).slice(0, MAX_SLIDES);
   const count = slides.length;
 
@@ -100,20 +115,22 @@ export default function Hero({ movies }: { movies: Movie[] }) {
 
       <div className="mx-auto flex min-h-[620px] max-w-7xl flex-col justify-between gap-10 px-4 py-14 sm:px-6 lg:min-h-[660px] lg:py-20">
         <div className="my-auto max-w-xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">A new way to discover Nepali cinema</p>
-          <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl">Find stories that stay with you.</h1>
-          <p className="mt-4 max-w-md text-foreground/80">
-            From celebrated classics to overlooked masterpieces, find Nepali films that match your taste.
-          </p>
+          <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">{eyebrow}</p>
+          <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+          <p className="mt-4 max-w-md text-foreground/80">{description}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg">
-              <Link href={ROUTES.register}>
-                Discover your films <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="bg-background/40 backdrop-blur-sm">
-              <Link href={ROUTES.explore}>Explore collection</Link>
-            </Button>
+            {actions ?? (
+              <>
+                <Button asChild size="lg">
+                  <Link href={ROUTES.register}>
+                    Discover your films <ArrowRight />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="bg-background/40 backdrop-blur-sm">
+                  <Link href={ROUTES.explore}>Explore collection</Link>
+                </Button>
+              </>
+            )}
           </div>
         </div>
 

@@ -7,3 +7,6 @@ export interface UserState {
 }
 
 export const EMPTY_STATE: UserState = { inWatchlist: false, liked: false, rating: null };
+
+// What can be sent to PUT /api/interaction/:movieId (any combination of the three).
+export type InteractionPatch = Partial<UserState>;

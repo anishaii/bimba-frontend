@@ -9,6 +9,16 @@ export const getMovies = async (query: MovieQuery = {}) =>
 export const getMovieById = async (id: string) =>
   (await axiosInstance.get<ApiResponse<Movie>>(API.MOVIE.BY_ID(id))).data;
 
+// every film, fetched page by page, with the logged-in user's heart / bookmark / rating on each one
+export async function getAllMovies(): Promise<Movie[]> {
+  const first = await getMovies({ page: 1, limit: 50 });
+  const totalPages = first.meta?.totalPages ?? 1;
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(totalPages - 1, 0) }, (_, i) => getMovies({ page: i + 2, limit: 50 })),
+  );
+  return [first, ...rest].flatMap((response) => response.data);
+}
+
 // ---- public versions (no token) used by the landing page ----
 import publicAxios from "./public-axios";
 

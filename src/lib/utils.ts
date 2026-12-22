@@ -19,3 +19,11 @@ export function posterSrc(posterUrl?: string | null): string | null {
 export function backdropSrc(backdropUrl: string): string {
   return backdropUrl.replace("/t/p/w1280/", "/t/p/original/");
 }
+
+// 112 minutes -> "1h 52m"
+export function formatRuntime(minutes?: number): string | null {
+  if (!minutes || minutes <= 0) return null;
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h > 0 ? `${h}h${m ? ` ${m}m` : ""}` : `${m}m`;
+}
