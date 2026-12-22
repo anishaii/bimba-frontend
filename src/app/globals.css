@@ -101,15 +101,13 @@
 
 
 /*
-  Login and register pages: a calmer palette so green is not everywhere.
-  Ivory buttons, gold links and focus rings, a soft red for errors, and a frosted glass card.
+  Login, register and genre pages: a calmer palette so green is not everywhere.
+  Green only for the main button, gold for links, labels and focus rings, ivory text, a soft red for errors.
   Change these few values to re-colour both pages.
 */
 .auth-theme {
-  --primary: #f0ede4; /* ivory buttons */
-  --primary-foreground: #0b1210;
   --ring: #c6a66b; /* gold focus ring */
   --destructive: #f0766f; /* lighter red so it reads on the dark glass */
-  --card: rgb(5 9 8 / 0.5); /* input background */
+  --card: rgb(255 255 255 / 0.05); /* input background */
   --input: rgb(255 255 255 / 0.2); /* input border */
 }

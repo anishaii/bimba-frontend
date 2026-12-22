@@ -71,7 +71,7 @@ export default function LoginForm({ next }: { next: string | null }) {
           />
         </Field>
 
-        <Button type="submit" size="lg" disabled={isSubmitting}>
+        <Button type="submit" size="lg" className="mt-1 w-full" disabled={isSubmitting}>
           {isSubmitting ? "Signing in…" : "Sign in"}
         </Button>
       </form>

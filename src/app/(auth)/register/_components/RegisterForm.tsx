@@ -24,7 +24,7 @@ export default function RegisterForm({ next }: { next: string | null }) {
     formState: { errors, isSubmitting },
   } = useForm<RegisterData>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { username: "", email: "", password: "", confirmPassword: "" },
+    defaultValues: { username: "", email: "", password: "" },
   });
 
   const onSubmit = async ({ username, email, password }: RegisterData) => {
@@ -52,55 +52,42 @@ export default function RegisterForm({ next }: { next: string | null }) {
       <h1 className="mt-2 text-4xl">Make it yours</h1>
       <p className="mt-2 text-muted-foreground">Create an account and Bimba will suggest Nepali films you will love.</p>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-5 flex flex-col gap-4">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field id="username" label="Username" error={errors.username?.message}>
-            <Input
-              id="username"
-              autoComplete="username"
-              placeholder="3 to 20 letters, numbers, _"
-              aria-invalid={!!errors.username}
-              aria-describedby={errors.username ? "username-error" : undefined}
-              {...register("username")}
-            />
-          </Field>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 flex flex-col gap-5">
+        <Field id="username" label="Username" error={errors.username?.message}>
+          <Input
+            id="username"
+            autoComplete="username"
+            placeholder="your_handle"
+            aria-invalid={!!errors.username}
+            aria-describedby={errors.username ? "username-error" : undefined}
+            {...register("username")}
+          />
+        </Field>
 
-          <Field id="email" label="Email" error={errors.email?.message}>
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? "email-error" : undefined}
-              {...register("email")}
-            />
-          </Field>
+        <Field id="email" label="Email" error={errors.email?.message}>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            {...register("email")}
+          />
+        </Field>
 
-          <Field id="password" label="Password" error={errors.password?.message}>
-            <PasswordInput
-              id="password"
-              autoComplete="new-password"
-              placeholder="At least 8 characters"
-              aria-invalid={!!errors.password}
-              aria-describedby={errors.password ? "password-error" : undefined}
-              {...register("password")}
-            />
-          </Field>
+        <Field id="password" label="Password" error={errors.password?.message}>
+          <PasswordInput
+            id="password"
+            autoComplete="new-password"
+            placeholder="At least 8 characters"
+            aria-invalid={!!errors.password}
+            aria-describedby={errors.password ? "password-error" : undefined}
+            {...register("password")}
+          />
+        </Field>
 
-          <Field id="confirmPassword" label="Confirm password" error={errors.confirmPassword?.message}>
-            <PasswordInput
-              id="confirmPassword"
-              autoComplete="new-password"
-              placeholder="Type it again"
-              aria-invalid={!!errors.confirmPassword}
-              aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined}
-              {...register("confirmPassword")}
-            />
-          </Field>
-        </div>
-
-        <Button type="submit" size="lg" disabled={isSubmitting}>
+        <Button type="submit" size="lg" className="mt-1 w-full" disabled={isSubmitting}>
           {isSubmitting ? "Creating account…" : "Create account"}
         </Button>
       </form>
