@@ -9,6 +9,7 @@ import PosterImage from "@/components/PosterImage";
 import FilmSection from "@/components/landing/FilmSection";
 import { getMovieById } from "@/lib/api/movie";
 import { getSimilarMovies } from "@/lib/api/recommendation";
+import { exploreHref, splitPeople } from "@/lib/explore";
 import { GENRE_COLOR } from "@/lib/genre-style";
 import { ROUTES } from "@/lib/routes";
 import { API_BASE_URL, backdropSrc, formatRuntime } from "@/lib/utils";
@@ -45,6 +46,22 @@ function similarReason(movie: Movie): string | undefined {
   if (similarity.sharedCast.length > 0) return `With ${similarity.sharedCast[0]}`;
   if (similarity.sharedGenres.length > 0) return `Shares: ${similarity.sharedGenres.join(", ")}`;
   return undefined;
+}
+
+// A list of names where each name opens Explore with that person's films.
+function People({ names }: { names: string[] }) {
+  return (
+    <>
+      {names.map((name, i) => (
+        <span key={name}>
+          <Link href={exploreHref({ person: name })} className="underline-offset-4 transition-colors hover:text-gold hover:underline">
+            {name}
+          </Link>
+          {i < names.length - 1 && ", "}
+        </span>
+      ))}
+    </>
+  );
 }
 
 export default async function MoviePage({ params }: { params: Promise<{ id: string }> }) {
@@ -127,13 +144,17 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
                 {movie.director && (
                   <>
                     <dt className="text-sm text-muted-foreground">Director</dt>
-                    <dd>{movie.director}</dd>
+                    <dd>
+                      <People names={splitPeople(movie.director)} />
+                    </dd>
                   </>
                 )}
                 {movie.cast.length > 0 && (
                   <>
                     <dt className="text-sm text-muted-foreground">Cast</dt>
-                    <dd>{movie.cast.slice(0, 8).join(", ")}</dd>
+                    <dd>
+                      <People names={movie.cast.slice(0, 8)} />
+                    </dd>
                   </>
                 )}
               </dl>

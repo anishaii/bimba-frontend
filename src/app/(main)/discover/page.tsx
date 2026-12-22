@@ -93,8 +93,8 @@ export default async function DiscoverPage() {
           <FilmSection
             title="Your watchlist"
             movies={watchlist}
-            href={ROUTES.watchlist}
-            linkLabel="See your watchlist"
+            href={ROUTES.library}
+            linkLabel="Open your library"
             className="py-8"
           />
           <FilmSection title="Festive picks" movies={festive} className="py-8" />

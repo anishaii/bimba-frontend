@@ -27,11 +27,10 @@ export default function Footer() {
             <h2 className="font-sans text-sm font-semibold text-foreground">Explore</h2>
             <ul className="mt-3 flex flex-col gap-2">
               <li><Link href={ROUTES.explore} className={linkClass}>Explore films</Link></li>
-              <li><Link href={ROUTES.collections} className={linkClass}>Collections</Link></li>
               {user ? (
                 <>
                   <li><Link href={ROUTES.discover} className={linkClass}>Discover</Link></li>
-                  <li><Link href={ROUTES.watchlist} className={linkClass}>Watchlist</Link></li>
+                  <li><Link href={ROUTES.library} className={linkClass}>Library</Link></li>
                 </>
               ) : (
                 <>

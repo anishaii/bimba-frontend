@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, LayoutDashboard, LogOut, User as UserIcon } from "lucide-react";
+import { Library, LayoutDashboard, LogOut, User as UserIcon } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +13,7 @@ import {
 import { useAuth } from "@/lib/context/AuthContext";
 import { ROUTES } from "@/lib/routes";
 
-// Avatar button in the navbar. Everyone gets Profile, Watchlist and Log out.
+// Avatar button in the navbar. Everyone gets Profile, Library and Log out.
 // Only admins get "Admin panel" (the pages themselves are also blocked for non-admins by proxy.ts and the backend).
 export default function UserMenu() {
   const { user, isAdmin, logout } = useAuth();
@@ -41,8 +41,8 @@ export default function UserMenu() {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href={ROUTES.watchlist}>
-            <Bookmark /> Watchlist
+          <Link href={ROUTES.library}>
+            <Library /> Library
           </Link>
         </DropdownMenuItem>
         {isAdmin && (

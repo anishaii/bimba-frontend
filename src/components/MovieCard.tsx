@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, Heart } from "lucide-react";
+import { Bookmark, Heart, Star } from "lucide-react";
 import PosterImage from "@/components/PosterImage";
 import { useInteraction } from "@/lib/hooks/use-interaction";
 import { ROUTES } from "@/lib/routes";
@@ -13,10 +13,12 @@ interface MovieCardProps {
   priority?: boolean;
   // why this film was recommended (shown under the title)
   reason?: string;
+  // show the person's own star rating under the title (the Rated list)
+  showRating?: boolean;
 }
 
 // The poster opens the film page. The heart and the bookmark save straight away (see useInteraction).
-export default function MovieCard({ movie, priority, reason }: MovieCardProps) {
+export default function MovieCard({ movie, priority, reason, showRating }: MovieCardProps) {
   const { state, toggleLiked, toggleWatchlist } = useInteraction(movie);
 
   const iconButton =
@@ -33,6 +35,11 @@ export default function MovieCard({ movie, priority, reason }: MovieCardProps) {
           {movie.year} · {movie.genres[0]}
         </p>
       </Link>
+      {showRating && state.rating !== null && (
+        <p className="mt-1 flex items-center gap-1 text-sm text-gold" aria-label={`You rated this ${state.rating} out of 5`}>
+          <Star className="size-3.5 fill-gold" aria-hidden /> {state.rating}
+        </p>
+      )}
       {reason && <p className="mt-1 line-clamp-2 text-xs leading-snug text-gold/90">{reason}</p>}
 
       {/* buttons sit beside the link (not inside it) so a click never opens the film page */}

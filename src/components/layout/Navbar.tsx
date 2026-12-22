@@ -15,8 +15,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: ROUTES.discover, label: "Discover" },
   { href: ROUTES.explore, label: "Explore" },
-  { href: ROUTES.collections, label: "Collections" },
-  { href: ROUTES.watchlist, label: "Watchlist" },
+  { href: ROUTES.library, label: "Library" },
 ];
 
 export default function Navbar() {
