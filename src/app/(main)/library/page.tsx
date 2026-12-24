@@ -22,6 +22,12 @@ const EMPTY: Record<LibraryTab, { title: string; text: string; cta: string; href
     cta: "Find films to save",
     href: ROUTES.explore,
   },
+  watched: {
+    title: "You have not logged any films",
+    text: "Use the Log button to record a film you watched. Rated films show up here too.",
+    cta: "Find a film to log",
+    href: ROUTES.explore,
+  },
   liked: {
     title: "No liked films yet",
     text: "Tap the heart on films you love. They also help Bimba understand your taste.",
@@ -57,7 +63,7 @@ export default async function WatchlistPage({ searchParams }: { searchParams: Pr
   const settled = await Promise.allSettled([load(tab, page, PAGE_SIZE), ...others.map((t) => load(t.id, 1, 1))]);
 
   const current = settled[0].status === "fulfilled" ? settled[0].value : null;
-  const counts: Record<LibraryTab, number | null> = { watchlist: null, liked: null, rated: null };
+  const counts: Record<LibraryTab, number | null> = { watchlist: null, watched: null, liked: null, rated: null };
   counts[tab] = current?.total ?? null;
   others.forEach((t, i) => {
     const result = settled[i + 1];
@@ -103,7 +109,7 @@ export default async function WatchlistPage({ searchParams }: { searchParams: Pr
         <>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {current.movies.map((movie, i) => (
-              <MovieCard key={movie._id} movie={movie} priority={i < 6} showRating={tab === "rated"} />
+              <MovieCard key={movie._id} movie={movie} priority={i < 6} showRating={tab === "rated" || tab === "watched"} />
             ))}
           </div>
           <Pagination page={page} totalPages={current.totalPages} hrefFor={hrefFor} />

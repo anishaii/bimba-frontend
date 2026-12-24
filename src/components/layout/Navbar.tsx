@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Plus, Search, X } from "lucide-react";
 import Logo from "@/components/layout/Logo";
 import SignInButton from "@/components/layout/SignInButton";
 import UserMenu from "@/components/layout/UserMenu";
+import { useLog } from "@/components/log/LogProvider";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/context/AuthContext";
 import { ROUTES } from "@/lib/routes";
@@ -22,6 +23,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const { user, isAdmin, loading, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  const { openLog } = useLog();
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -53,6 +55,17 @@ export default function Navbar() {
               <Search />
             </Link>
           </Button>
+
+          {/* the Log button: record a film you watched */}
+          {user && (
+            <Button
+              variant="outline"
+              onClick={() => openLog()}
+              className="hidden h-10 border-gold/60 px-4 text-gold hover:bg-gold/10 hover:text-gold md:inline-flex"
+            >
+              <Plus /> Log
+            </Button>
+          )}
 
           {/* desktop account area: avatar dropdown when logged in */}
           <div className="hidden md:block">{loading ? null : user ? <UserMenu /> : <SignInButton />}</div>
@@ -93,6 +106,16 @@ export default function Navbar() {
             <div className="flex flex-col gap-2 py-4">
               {loading ? null : user ? (
                 <>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setOpen(false);
+                      openLog();
+                    }}
+                    className="border-gold/60 text-gold hover:bg-gold/10 hover:text-gold"
+                  >
+                    <Plus /> Log a film
+                  </Button>
                   <Button asChild variant="ghost" onClick={() => setOpen(false)}>
                     <Link href={ROUTES.profile}>{user.username}</Link>
                   </Button>

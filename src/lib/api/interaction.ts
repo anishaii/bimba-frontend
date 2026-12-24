@@ -8,6 +8,6 @@ import type { Movie } from "@/types/movie";
 export const setInteraction = async (movieId: string, patch: InteractionPatch) =>
   (await axiosInstance.put<ApiResponse<UserState>>(API.INTERACTION.SET(movieId), patch)).data;
 
-// the user's watchlist, liked films or rated films, newest first
-export const getMine = async (type: "watchlist" | "liked" | "rated", params: { page?: number; limit?: number } = {}) =>
+// the user's watchlist, watched (logged or rated), liked or rated films, newest first
+export const getMine = async (type: "watchlist" | "watched" | "liked" | "rated", params: { page?: number; limit?: number } = {}) =>
   (await axiosInstance.get<ApiResponse<Movie[]>>(API.INTERACTION.MINE, { params: { type, ...params } })).data;

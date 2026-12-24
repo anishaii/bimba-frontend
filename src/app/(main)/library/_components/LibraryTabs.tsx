@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export type LibraryTab = "watchlist" | "liked" | "rated";
+export type LibraryTab = "watchlist" | "watched" | "liked" | "rated";
 
 export const TABS: { id: LibraryTab; label: string }[] = [
   { id: "watchlist", label: "Watchlist" },
+  { id: "watched", label: "Watched" },
   { id: "liked", label: "Liked" },
   { id: "rated", label: "Rated" },
 ];
