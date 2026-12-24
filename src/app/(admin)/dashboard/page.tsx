@@ -1,5 +1,12 @@
-import PagePlaceholder from "@/components/PagePlaceholder";
+import type { Metadata } from "next";
 
-export default function Page() {
-  return <PagePlaceholder title="Admin dashboard" note="Film management and charts: later step." />;
+export const metadata: Metadata = { title: "Admin · Bimba" };
+
+// The overview (numbers and charts) is planned for later, so this page stays empty for now.
+export default function AdminOverviewPage() {
+  return (
+    <div>
+      <h1 className="text-3xl">Overview</h1>
+    </div>
+  );
 }
