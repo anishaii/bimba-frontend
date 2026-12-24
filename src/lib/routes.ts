@@ -14,6 +14,7 @@ export const ROUTES = {
   explore: "/explore",
   collections: "/collections",
   library: "/library",
+  about: "/about",
   profile: "/profile",
   movie: (id: string) => `/movies/${id}`,
   dashboard: "/dashboard",

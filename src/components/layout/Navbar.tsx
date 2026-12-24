@@ -17,6 +17,7 @@ const LINKS = [
   { href: ROUTES.discover, label: "Discover" },
   { href: ROUTES.explore, label: "Explore" },
   { href: ROUTES.library, label: "Library" },
+  { href: ROUTES.about, label: "About" },
 ];
 
 export default function Navbar() {
