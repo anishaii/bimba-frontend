@@ -13,6 +13,8 @@ interface FilmSectionProps {
   linkLabel?: string;
   // a short line under each film, e.g. why it was recommended
   reason?: (movie: Movie) => string | undefined;
+  // show the person's own star rating under each film
+  showRating?: boolean;
   className?: string;
 }
 
@@ -23,6 +25,7 @@ export default function FilmSection({
   href = ROUTES.explore,
   linkLabel = "Explore all films",
   reason,
+  showRating,
   className = "py-12",
 }: FilmSectionProps) {
   if (movies.length === 0) return null;
@@ -36,7 +39,7 @@ export default function FilmSection({
       </div>
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {movies.map((movie) => (
-          <MovieCard key={movie._id} movie={movie} reason={reason?.(movie)} />
+          <MovieCard key={movie._id} movie={movie} reason={reason?.(movie)} showRating={showRating} />
         ))}
       </div>
     </section>

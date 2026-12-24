@@ -43,3 +43,21 @@ export interface MovieQuery {
   sort?: MovieSort;
   featured?: true; // only the films chosen for the landing page hero
 }
+
+// What the admin form sends (bimba-backend CreateMovieDTO / UpdateMovieDTO).
+// On update, an empty titleNepali, backdropUrl or trailerKey means "remove it".
+export interface MovieInput {
+  title: string;
+  titleNepali?: string;
+  year: number;
+  genres: Genre[];
+  language: Language;
+  director: string;
+  cast: string[];
+  runtimeMinutes?: number;
+  synopsis: string;
+  tags: string[];
+  backdropUrl?: string;
+  trailerKey?: string;
+  featured: boolean;
+}

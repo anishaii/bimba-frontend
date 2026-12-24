@@ -8,6 +8,8 @@ export const API = {
     ONBOARDING: "/api/auth/onboarding",
     UPDATE: "/api/auth/update",
     CHANGE_PASSWORD: "/api/auth/change-password",
+    AVATAR: "/api/auth/avatar", // PUT multipart (field "avatar", max 2 MB), DELETE removes it
+    FAVOURITES: "/api/auth/favourites", // GET, and PUT { movieIds } (up to 4, in display order)
   },
   MOVIE: {
     GENRES: "/api/movie/genres",
@@ -15,7 +17,7 @@ export const API = {
     BY_ID: (id: string) => `/api/movie/${id}`,
   },
   INTERACTION: {
-    MINE: "/api/interaction/mine", // ?type=watchlist|liked|rated
+    MINE: "/api/interaction/mine", // ?type=watchlist|watched|liked|rated
     BY_MOVIE: (movieId: string) => `/api/interaction/movie/${movieId}`,
     SET: (movieId: string) => `/api/interaction/${movieId}`, // PUT { inWatchlist?, liked?, rating? }
   },
@@ -29,6 +31,10 @@ export const API = {
       UPDATE: (id: string) => `/api/admin/movie/update/${id}`,
       DELETE: (id: string) => `/api/admin/movie/delete/${id}`,
       POSTER: (id: string) => `/api/admin/movie/${id}/poster`, // multipart, field "poster"
+    },
+    USER: {
+      LIST: "/api/admin/user", // ?search=&page=&limit=
+      DELETE: (id: string) => `/api/admin/user/delete/${id}`,
     },
   },
 } as const;

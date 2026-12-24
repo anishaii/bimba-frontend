@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Library, LayoutDashboard, LogOut, User as UserIcon } from "lucide-react";
+import Avatar from "@/components/Avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,15 +20,13 @@ export default function UserMenu() {
   const { user, isAdmin, logout } = useAuth();
   if (!user) return null;
 
-  const initial = user.username.charAt(0).toUpperCase();
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Account menu"
-        className="flex size-11 items-center justify-center rounded-full border border-border bg-secondary font-semibold text-foreground transition-colors hover:border-primary data-[state=open]:border-primary"
+        className="flex size-11 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary font-semibold text-foreground transition-colors hover:border-primary data-[state=open]:border-primary"
       >
-        {initial}
+        <Avatar username={user.username} imageUrl={user.imageUrl} className="size-full" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>

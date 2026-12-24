@@ -17,5 +17,9 @@ export const ROUTES = {
   profile: "/profile",
   movie: (id: string) => `/movies/${id}`,
   dashboard: "/dashboard",
+  adminFilms: "/dashboard/films",
+  adminUsers: "/dashboard/users",
+  adminNewFilm: "/dashboard/films/new",
+  adminFilm: (id: string) => `/dashboard/films/${id}`,
   unauthorized: "/unauthorized",
 } as const;

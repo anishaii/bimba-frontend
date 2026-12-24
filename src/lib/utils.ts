@@ -14,6 +14,12 @@ export function posterSrc(posterUrl?: string | null): string | null {
   return posterUrl.startsWith("/") ? `${API_BASE_URL}${posterUrl}` : posterUrl;
 }
 
+// Profile pictures are uploaded files ("/uploads/avatars/..."), so the API address goes in front of them.
+// Anything else stored in imageUrl is ignored, so a profile can never show a picture from a random website.
+export function avatarSrc(imageUrl?: string | null): string | null {
+  return imageUrl && imageUrl.startsWith("/uploads/avatars/") ? `${API_BASE_URL}${imageUrl}` : null;
+}
+
 // TMDB backdrops are saved with the 1280px size in their link. The hero is much wider than that on big or
 // sharp screens, so it asks TMDB for the full-size picture instead (the link in the database stays as it is).
 export function backdropSrc(backdropUrl: string): string {
