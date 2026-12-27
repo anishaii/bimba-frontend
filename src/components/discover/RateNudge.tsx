@@ -32,7 +32,7 @@ export default function RateNudge({ rated, goal = 5 }: { rated: number; goal?: n
           >
             <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${percent}%` }} />
           </div>
-          <Link href="#recommended" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-gold hover:underline">
+          <Link href="#recommended" className="flex shrink-0 items-center gap-1 py-2 text-sm font-semibold text-gold hover:underline">
             Start with these <ArrowRight className="size-4" />
           </Link>
         </div>

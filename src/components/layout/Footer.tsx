@@ -8,7 +8,7 @@ import { ROUTES } from "@/lib/routes";
 // Optional: set NEXT_PUBLIC_CONTACT_EMAIL in .env.local to show a Contact link.
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 
-const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
+const linkClass = "inline-block py-2 text-sm text-muted-foreground transition-colors hover:text-foreground";
 
 export default function Footer() {
   // visitors see Sign in / Create account; logged-in users see links to their own pages instead.
@@ -25,7 +25,7 @@ export default function Footer() {
 
           <nav aria-label="Explore">
             <h2 className="font-sans text-sm font-semibold text-foreground">Explore</h2>
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="mt-2 flex flex-col">
               <li><Link href={ROUTES.explore} className={linkClass}>Explore films</Link></li>
               {user ? (
                 <>
@@ -43,7 +43,7 @@ export default function Footer() {
 
           <nav aria-label="About">
             <h2 className="font-sans text-sm font-semibold text-foreground">About</h2>
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="mt-2 flex flex-col">
               <li><Link href="/about" className={linkClass}>About Bimba</Link></li>
               {CONTACT_EMAIL && (
                 <li><a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>Contact</a></li>

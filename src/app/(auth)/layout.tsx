@@ -18,7 +18,7 @@ async function pickFilm(): Promise<Movie | null> {
 
 function BackLink({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`inline-block text-sm text-foreground/70 transition-colors hover:text-foreground ${className}`}>
+    <Link href="/" className={`inline-block py-2 text-sm text-foreground/70 transition-colors hover:text-foreground ${className}`}>
       ← Back to home
     </Link>
   );

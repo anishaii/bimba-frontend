@@ -172,7 +172,7 @@ export default function ExploreFilters({ years, moodLabel, person }: ExploreFilt
               {chip.label} <X className="size-3.5" aria-hidden />
             </button>
           ))}
-          <button type="button" onClick={clearAll} className="px-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+          <button type="button" onClick={clearAll} className="px-2 py-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
             Clear all
           </button>
         </div>
