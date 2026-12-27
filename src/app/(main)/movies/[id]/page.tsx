@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import axios from "axios";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Award } from "lucide-react";
 import PosterImage from "@/components/PosterImage";
 import FilmSection from "@/components/landing/FilmSection";
 import { getMovieById } from "@/lib/api/movie";
@@ -100,7 +100,7 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
         <div className="mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 lg:pb-20">
           <Link
             href={ROUTES.explore}
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" /> All films
           </Link>
@@ -139,6 +139,20 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
 
               <h2 className="mt-10 text-xs font-semibold tracking-[0.18em] text-gold uppercase">Story</h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-foreground/90">{movie.synopsis}</p>
+
+              {movie.accolades && movie.accolades.length > 0 && (
+                <>
+                  <h2 className="mt-8 text-xs font-semibold tracking-[0.18em] text-gold uppercase">Awards and recognition</h2>
+                  <ul className="mt-3 max-w-2xl space-y-2">
+                    {movie.accolades.map((line) => (
+                      <li key={line} className="flex items-start gap-2.5 text-foreground/90">
+                        <Award className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
 
               <dl className="mt-8 grid max-w-2xl gap-x-8 gap-y-5 sm:grid-cols-[auto_1fr]">
                 {movie.director && (

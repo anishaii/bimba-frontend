@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, Heart, Star } from "lucide-react";
+import { Award, Bookmark, Heart, Star } from "lucide-react";
 import PosterImage from "@/components/PosterImage";
 import { useInteraction } from "@/lib/hooks/use-interaction";
 import { ROUTES } from "@/lib/routes";
@@ -21,6 +21,8 @@ interface MovieCardProps {
 export default function MovieCard({ movie, priority, reason, showRating }: MovieCardProps) {
   const { state, toggleLiked, toggleWatchlist } = useInteraction(movie);
 
+  const hasAccolades = (movie.accolades?.length ?? 0) > 0;
+
   const iconButton =
     "flex size-10 items-center justify-center rounded-full bg-background/85 text-foreground transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
 
@@ -29,6 +31,12 @@ export default function MovieCard({ movie, priority, reason, showRating }: Movie
       <Link href={ROUTES.movie(movie._id)} className="block rounded-xl">
         <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-border bg-card transition-colors group-hover:border-gold/60">
           <PosterImage posterUrl={movie.posterUrl} title={movie.title} priority={priority} />
+          {/* only films with at least one awards line get the badge */}
+          {hasAccolades && (
+            <span className="absolute bottom-2 left-2 flex items-center gap-1 rounded-full bg-background/85 px-2.5 py-1 text-xs font-medium text-gold">
+              <Award className="size-3.5" aria-hidden /> Acclaimed
+            </span>
+          )}
         </div>
         <h3 className="mt-3 line-clamp-1 font-heading text-lg">{movie.title}</h3>
         <p className="text-sm text-muted-foreground">
