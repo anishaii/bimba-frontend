@@ -25,6 +25,13 @@ export function youtubeId(value: string): string | null {
   }
 }
 
+// The form has one box with one award per line; the backend wants a list of up to 5 short lines.
+export const accoladeLines = (text: string): string[] =>
+  text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
 // The landing page can only draw pictures that come from TMDB (see images.remotePatterns in next.config.ts).
 const TMDB_IMAGE = /^https:\/\/image\.tmdb\.org\/t\/p\/\S+$/;
 
@@ -43,6 +50,10 @@ export const filmSchema = z.object({
   cast: z.array(z.string()).max(15, "At most 15 cast members"),
   tags: z.array(z.string()).max(12, "At most 12 tags"),
   synopsis: z.string().trim().min(1, "Synopsis is required"),
+  accolades: z
+    .string()
+    .refine((v) => accoladeLines(v).length <= 5, "At most 5 lines")
+    .refine((v) => accoladeLines(v).every((line) => line.length <= 120), "Keep each line under 120 characters"),
   backdropUrl: z.string().trim().refine((v) => v === "" || TMDB_IMAGE.test(v), "Use a TMDB image link (it starts with https://image.tmdb.org/t/p/)"),
   trailer: z.string().trim().refine((v) => v === "" || youtubeId(v) !== null, "Paste a YouTube link or the 11 character video id"),
   featured: z.boolean(),
@@ -60,6 +71,7 @@ export const emptyFilm: FilmFormData = {
   cast: [],
   tags: [],
   synopsis: "",
+  accolades: "",
   backdropUrl: "",
   trailer: "",
   featured: false,
@@ -77,6 +89,7 @@ export function filmToForm(movie: Movie): FilmFormData {
     cast: movie.cast,
     tags: movie.tags,
     synopsis: movie.synopsis,
+    accolades: (movie.accolades ?? []).join("\n"),
     backdropUrl: movie.backdropUrl ?? "",
     trailer: movie.trailerKey ?? "",
     featured: movie.featured ?? false,
@@ -98,6 +111,7 @@ export function toMovieInput(data: FilmFormData, mode: "create" | "edit"): Movie
     runtimeMinutes: data.runtimeMinutes ? Number(data.runtimeMinutes) : undefined,
     synopsis: data.synopsis,
     tags: data.tags,
+    accolades: accoladeLines(data.accolades),
     backdropUrl: optional(data.backdropUrl),
     trailerKey: optional(data.trailer ? (youtubeId(data.trailer) ?? "") : ""),
     featured: data.featured,

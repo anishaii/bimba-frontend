@@ -15,6 +15,8 @@ export interface Movie {
   runtimeMinutes?: number;
   synopsis: string;
   tags: string[];
+  // Awards and recognition, one short line each (up to 5). Missing on films saved before the field existed.
+  accolades?: string[];
   source: "tmdb" | "manual";
   tmdbId?: number;
   // TMDB link (https://...) or an uploaded file ("/uploads/posters/...")
@@ -57,6 +59,7 @@ export interface MovieInput {
   runtimeMinutes?: number;
   synopsis: string;
   tags: string[];
+  accolades: string[];
   backdropUrl?: string;
   trailerKey?: string;
   featured: boolean;

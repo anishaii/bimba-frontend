@@ -23,6 +23,8 @@ import PosterPicker from "./PosterPicker";
 const textarea =
   "min-h-36 w-full rounded-lg border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground transition-colors outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40 aria-invalid:border-destructive";
 
+const smallTextarea = textarea.replace("min-h-36", "min-h-24");
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-xl border border-border bg-card/60 p-5 sm:p-6">
@@ -146,6 +148,24 @@ export default function FilmForm({ movie }: { movie?: Movie }) {
         </Field>
         <Field id="tags" label="Tags (optional, up to 12)" error={errors.tags?.message} hint="Themes and moods such as migration or village life. The recommender uses these too.">
           <Controller control={control} name="tags" render={({ field }) => <ChipInput id="tags" values={field.value} onChange={field.onChange} max={12} lowercase placeholder="Add a tag" />} />
+        </Field>
+      </Section>
+
+      <Section title="Awards and recognition">
+        <Field
+          id="accolades"
+          label="Awards and recognition (optional)"
+          error={errors.accolades?.message}
+          hint="One line per award, up to 5. Example: Un Certain Regard Jury Prize, Cannes 2026. Only add what you can check in a reliable source."
+        >
+          <textarea
+            id="accolades"
+            className={smallTextarea}
+            placeholder={"Nepal's entry for the 96th Academy Awards"}
+            aria-invalid={invalid("accolades")}
+            aria-describedby={describe("accolades")}
+            {...register("accolades")}
+          />
         </Field>
       </Section>
 
