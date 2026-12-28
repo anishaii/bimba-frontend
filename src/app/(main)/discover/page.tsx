@@ -9,7 +9,7 @@ import { getMine } from "@/lib/api/interaction";
 import { getAllMovies, getFeaturedMoviesPublic } from "@/lib/api/movie";
 import { getRecommendedForMe } from "@/lib/api/recommendation";
 import { getUserData } from "@/lib/cookies";
-import { dailyPick } from "@/lib/discovery";
+import { dailyPick, pickAcclaimed } from "@/lib/discovery";
 import { ROUTES } from "@/lib/routes";
 import type { Movie } from "@/types/movie";
 import type { RecommendedMovie } from "@/types/recommendation";
@@ -50,6 +50,7 @@ export default async function DiscoverPage() {
     return picked;
   };
 
+  const acclaimed = all ? take(pickAcclaimed(fresh(all), PER_ROW)) : [];
   const festive = all ? take(dailyPick(fresh(all).filter((m) => m.genres.some((g) => FESTIVE_GENRES.includes(g))), PER_ROW, "festive")) : [];
   const newest = all ? take(fresh([...all].sort((a, b) => b.year - a.year || b.createdAt.localeCompare(a.createdAt)))) : [];
 
@@ -90,6 +91,7 @@ export default async function DiscoverPage() {
             movies={recommended ?? []}
             reason={(movie) => (movie as RecommendedMovie).recommendation?.reason}
           />
+          <FilmSection title="Critically acclaimed" movies={acclaimed} className="py-8" />
           <FilmSection
             title="Your watchlist"
             movies={watchlist}

@@ -18,6 +18,14 @@ export function dailyPick(movies: Movie[], count: number, seed: string, today = 
     .slice(0, count);
 }
 
+// Critically acclaimed: films that have at least one awards line (set by the admin).
+// The row rotates daily so every acclaimed film gets its turn when there are more than fit in the row.
+export const hasAccolades = (movie: Movie): boolean => (movie.accolades?.length ?? 0) > 0;
+
+export function pickAcclaimed(movies: Movie[], count = 6): Movie[] {
+  return dailyPick(movies.filter(hasAccolades), count, "acclaimed");
+}
+
 // Hidden gems: films from 2000 to 2019 with no Drama tag, rotated daily.
 // (Bimba has no vote data yet, so "less obvious" is approximated by genre and era.)
 export function pickHiddenGems(movies: Movie[], count = 6): Movie[] {
