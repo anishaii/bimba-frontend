@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { loginPath } from "@/lib/redirect";
+import { loginPath, safeNext } from "@/lib/redirect";
 import { ADMIN_ROUTES, PROTECTED_ROUTES, PUBLIC_ONLY_ROUTES, ROUTES } from "@/lib/routes";
 
 const matches = (pathname: string, list: string[]) =>
@@ -37,7 +37,9 @@ export function proxy(request: NextRequest) {
 
   // new users pick their genres once, then never see that page again
   if (!user!.onboardingCompleted && matches(pathname, PROTECTED_ROUTES) && pathname !== ROUTES.genres) {
-    return redirect(ROUTES.genres);
+    // the page they wanted travels along, so they land there after picking genres
+    const back = safeNext(pathname + request.nextUrl.search);
+    return redirect(back ? `${ROUTES.genres}?next=${encodeURIComponent(back)}` : ROUTES.genres);
   }
   if (user!.onboardingCompleted && pathname === ROUTES.genres) {
     return redirect(ROUTES.discover);
