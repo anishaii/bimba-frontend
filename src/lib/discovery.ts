@@ -25,10 +25,3 @@ export const hasAccolades = (movie: Movie): boolean => (movie.accolades?.length 
 export function pickAcclaimed(movies: Movie[], count = 6): Movie[] {
   return dailyPick(movies.filter(hasAccolades), count, "acclaimed");
 }
-
-// Hidden gems: films from 2000 to 2019 with no Drama tag, rotated daily.
-// (Bimba has no vote data yet, so "less obvious" is approximated by genre and era.)
-export function pickHiddenGems(movies: Movie[], count = 6): Movie[] {
-  const pool = movies.filter((m) => m.year >= 2000 && m.year <= 2019 && !m.genres.includes("Drama"));
-  return dailyPick(pool, count, "gems");
-}
