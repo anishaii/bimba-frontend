@@ -3,6 +3,7 @@ import Hero from "@/components/landing/Hero";
 import PatternDivider from "@/components/landing/PatternDivider";
 import { getAllMoviesPublic, getFeaturedMoviesPublic, getMoviesPublic } from "@/lib/api/movie";
 import { pickAcclaimed } from "@/lib/discovery";
+import { exploreHref } from "@/lib/explore";
 import type { Movie } from "@/types/movie";
 
 // The acclaimed row rotates every day, so this page is built on each request.
@@ -40,8 +41,8 @@ export default async function LandingPage() {
         </p>
       ) : (
         <>
-          <FilmSection title="Critically acclaimed" movies={acclaimed} />
-          <FilmSection title="The classics" movies={classics} />
+          <FilmSection title="Critically acclaimed" movies={acclaimed} href={exploreHref({ acclaimed: 1 })} linkLabel="See all acclaimed films" />
+          <FilmSection title="The classics" movies={classics} href={exploreHref({ sort: "oldest" })} linkLabel="See all classics" />
         </>
       )}
     </>

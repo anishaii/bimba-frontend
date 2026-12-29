@@ -62,6 +62,7 @@ export default function ExploreFilters({ years, moodLabel, person }: ExploreFilt
   const language = searchParams.get("language") ?? "";
   const sort = searchParams.get("sort") ?? "newest";
   const mood = searchParams.get("mood") ?? "";
+  const acclaimed = searchParams.get("acclaimed") === "1";
 
   const go = (changes: Record<string, string | null>, replace = false) => {
     const next = new URLSearchParams(searchParams.toString());
@@ -90,6 +91,7 @@ export default function ExploreFilters({ years, moodLabel, person }: ExploreFilt
     ...(language ? [{ key: "language", label: language, clear: "language" }] : []),
     ...(mood && moodLabel ? [{ key: "mood", label: moodLabel, clear: "mood" }] : []),
     ...(person ? [{ key: "person", label: person, clear: "person" }] : []),
+    ...(acclaimed ? [{ key: "acclaimed", label: "Critically acclaimed", clear: "acclaimed" }] : []),
   ];
   const activeCount = chips.length + (urlSearch ? 1 : 0);
 

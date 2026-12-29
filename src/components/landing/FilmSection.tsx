@@ -11,6 +11,8 @@ interface FilmSectionProps {
   // where the link on the right goes (default: Explore)
   href?: string;
   linkLabel?: string;
+  // a row that has no page of its own (for example the personal picks) shows no link
+  hideLink?: boolean;
   // a short line under each film, e.g. why it was recommended
   reason?: (movie: Movie) => string | undefined;
   // show the person's own star rating under each film
@@ -24,6 +26,7 @@ export default function FilmSection({
   id,
   href = ROUTES.explore,
   linkLabel = "Explore all films",
+  hideLink,
   reason,
   showRating,
   className = "py-12",
@@ -33,9 +36,11 @@ export default function FilmSection({
     <section id={id} className={`mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 ${className}`}>
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <h2 className="text-2xl sm:text-3xl">{title}</h2>
-        <Link href={href} className="flex shrink-0 items-center gap-1 py-2 text-sm font-semibold text-primary hover:underline sm:py-0">
-          {linkLabel} <ArrowRight className="size-4" />
-        </Link>
+        {!hideLink && (
+          <Link href={href} className="flex shrink-0 items-center gap-1 py-2 text-sm font-semibold text-primary hover:underline sm:py-0">
+            {linkLabel} <ArrowRight className="size-4" />
+          </Link>
+        )}
       </div>
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {movies.map((movie) => (

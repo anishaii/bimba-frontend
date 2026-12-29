@@ -10,6 +10,7 @@ import { getAllMovies, getFeaturedMoviesPublic } from "@/lib/api/movie";
 import { getRecommendedForMe } from "@/lib/api/recommendation";
 import { getUserData } from "@/lib/cookies";
 import { pickAcclaimed } from "@/lib/discovery";
+import { exploreHref } from "@/lib/explore";
 import { ROUTES } from "@/lib/routes";
 import type { Movie } from "@/types/movie";
 import type { RecommendedMovie } from "@/types/recommendation";
@@ -85,10 +86,17 @@ export default async function DiscoverPage() {
           <FilmSection
             id="recommended"
             title="Recommended for you"
+            hideLink
             movies={recommended ?? []}
             reason={(movie) => (movie as RecommendedMovie).recommendation?.reason}
           />
-          <FilmSection title="Critically acclaimed" movies={acclaimed} className="py-8" />
+          <FilmSection
+            title="Critically acclaimed"
+            movies={acclaimed}
+            href={exploreHref({ acclaimed: 1 })}
+            linkLabel="See all acclaimed films"
+            className="py-8"
+          />
           <FilmSection
             title="Your watchlist"
             movies={watchlist}
@@ -96,8 +104,8 @@ export default async function DiscoverPage() {
             linkLabel="Open your library"
             className="py-8"
           />
-          <MoodRow className="py-8" />
-          <FilmSection title="New releases" movies={newest} className="pt-8 pb-16" />
+          <FilmSection title="New releases" movies={newest} linkLabel="See all films, newest first" className="py-8" />
+          <MoodRow className="pt-8 pb-16" />
         </>
       )}
     </>

@@ -1,4 +1,5 @@
 import { GENRES, LANGUAGES, MOODS, type Genre, type Language } from "./constants";
+import { hasAccolades } from "./discovery";
 import type { Movie, MovieSort } from "@/types/movie";
 
 export const EXPLORE_PAGE_SIZE = 24;
@@ -20,6 +21,8 @@ export interface ExploreParams {
   page: number;
   mood?: MoodSlug;
   person?: string;
+  // 1 = only films that have awards lines ("Critically acclaimed")
+  acclaimed?: 1;
 }
 
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
@@ -34,6 +37,7 @@ export function parseExploreParams(raw: Record<string, string | string[] | undef
   const page = Number(first(raw.page));
   const mood = first(raw.mood);
   const person = first(raw.person)?.trim();
+  const acclaimed = first(raw.acclaimed);
 
   return {
     search: search || undefined,
@@ -44,6 +48,7 @@ export function parseExploreParams(raw: Record<string, string | string[] | undef
     page: Number.isInteger(page) && page > 0 ? page : 1,
     mood: MOODS.find((m) => m.slug === mood)?.slug,
     person: person || undefined,
+    acclaimed: acclaimed === "1" ? 1 : undefined,
   };
 }
 
@@ -55,10 +60,10 @@ export function splitPeople(director: string): string[] {
     .filter(Boolean);
 }
 
-// Moods and people are not filters the backend knows, so those searches run over the whole list here.
+// Moods, people and "acclaimed" are not filters the backend knows, so those searches run over the whole list here.
 // (Bimba has a few hundred films, so this is cheap.)
 export function needsWholeList(params: ExploreParams): boolean {
-  return !!params.mood || !!params.person;
+  return !!params.mood || !!params.person || !!params.acclaimed;
 }
 
 export function filterMovies(movies: Movie[], params: ExploreParams): Movie[] {
@@ -72,6 +77,7 @@ export function filterMovies(movies: Movie[], params: ExploreParams): Movie[] {
     if (params.year && movie.year !== params.year) return false;
     if (params.language && movie.language !== params.language) return false;
     if (moodGenres && !movie.genres.some((g) => moodGenres.includes(g))) return false;
+    if (params.acclaimed && !hasAccolades(movie)) return false;
     if (person) {
       const directors = splitPeople(movie.director).map((name) => name.toLowerCase());
       if (!directors.includes(person) && !movie.cast.some((name) => name.toLowerCase() === person)) return false;
