@@ -16,7 +16,7 @@ const MOOD_ICON: Record<(typeof MOODS)[number]["slug"], LucideIcon> = {
 export default function MoodRow({ className = "py-12" }: { className?: string }) {
   return (
     <section className={`mx-auto max-w-7xl px-4 sm:px-6 ${className}`}>
-      <h2 className="text-3xl sm:text-4xl">Explore by mood</h2>
+      <h2 className="text-2xl sm:text-3xl">Explore by mood</h2>
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {MOODS.map((mood) => {
           const Icon = MOOD_ICON[mood.slug];

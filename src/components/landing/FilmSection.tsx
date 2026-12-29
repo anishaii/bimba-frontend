@@ -32,7 +32,7 @@ export default function FilmSection({
   return (
     <section id={id} className={`mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 ${className}`}>
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-        <h2 className="text-3xl sm:text-4xl">{title}</h2>
+        <h2 className="text-2xl sm:text-3xl">{title}</h2>
         <Link href={href} className="flex shrink-0 items-center gap-1 py-2 text-sm font-semibold text-primary hover:underline sm:py-0">
           {linkLabel} <ArrowRight className="size-4" />
         </Link>
