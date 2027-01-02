@@ -24,7 +24,7 @@ export default function MoodRow({ className = "py-12" }: { className?: string })
           return (
             <Link
               key={mood.slug}
-              href={`${ROUTES.explore}?mood=${mood.slug}`}
+              href={ROUTES.mood(mood.slug)}
               style={{ "--m": color } as React.CSSProperties}
               className="group flex min-h-28 flex-col justify-between rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-(--m)/70 hover:bg-[color-mix(in_srgb,var(--m)_10%,var(--card))]"
             >
