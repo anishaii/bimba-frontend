@@ -32,6 +32,7 @@ export const API = {
       DELETE: (id: string) => `/api/admin/movie/delete/${id}`,
       POSTER: (id: string) => `/api/admin/movie/${id}/poster`, // multipart, field "poster"
     },
+    STATS: "/api/admin/stats", // GET, counts for the Overview page (admins are not counted)
     USER: {
       LIST: "/api/admin/user", // ?search=&page=&limit=
       DELETE: (id: string) => `/api/admin/user/delete/${id}`,
