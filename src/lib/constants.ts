@@ -3,7 +3,6 @@ export const GENRES = [
   "Action",
   "Adventure",
   "Animation",
-  "Biographical",
   "Comedy",
   "Crime",
   "Documentary",
@@ -14,10 +13,7 @@ export const GENRES = [
   "Horror",
   "Musical",
   "Mystery",
-  "Political",
   "Romance",
-  "Social",
-  "Sports",
   "Thriller",
 ] as const;
 
@@ -46,9 +42,9 @@ export const ONBOARDING_GENRE_COUNT = 3;
 
 // "Explore by mood" tiles on Discover. Each mood is a set of existing genres, with a short line for its page.
 export const MOODS = [
-  { slug: "thought-provoking", label: "Something thought-provoking", blurb: "Dramas, social stories, political films and biographies that stay with you.", genres: ["Drama", "Social", "Political", "Biographical"] },
+  { slug: "thought-provoking", label: "Something thought-provoking", blurb: "Dramas and documentaries that stay with you.", genres: ["Drama", "Documentary"] },
   { slug: "dark-mysterious", label: "Dark and mysterious", blurb: "Thrillers, crime, mystery and horror for a tense night.", genres: ["Thriller", "Crime", "Mystery", "Horror"] },
   { slug: "heartwarming", label: "Heartwarming stories", blurb: "Family stories, romance and musicals that feel good.", genres: ["Family", "Romance", "Musical"] },
   { slug: "laugh", label: "Laugh a little", blurb: "Comedies to lighten the mood.", genres: ["Comedy"] },
-  { slug: "stories-of-nepal", label: "Stories of Nepal", blurb: "Historical films, social stories and documentaries about Nepal.", genres: ["Historical", "Social", "Documentary"] },
+  { slug: "stories-of-nepal", label: "Stories of Nepal", blurb: "Historical films and documentaries about Nepal.", genres: ["Historical", "Documentary"] },
 ] as const satisfies readonly { slug: string; label: string; blurb: string; genres: readonly Genre[] }[];
